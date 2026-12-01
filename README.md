@@ -1,6 +1,6 @@
 # isaibot
 
-**Is it an AI bot?** One call tells you whether a request comes from GPTBot, ClaudeBot, PerplexityBot or 36 other AI crawlers, and what that crawler is for.
+**Is it an AI bot?** One call tells you whether a request comes from GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot, DeepSeekBot, GrokBot or 79 other AI crawlers and agents, and what each one is for. It can also catch fake bots, and it generates blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js.
 
 Zero dependencies. Works in Node, Bun, Deno, edge runtimes and browsers.
 
@@ -30,22 +30,135 @@ app.use((req, res, next) => {
 });
 ```
 
+## Catch fake AI bots
+
+Scrapers often pretend to be GPTBot or PerplexityBot. Check the request against the operator's official IP ranges or reverse DNS:
+
+```js
+import { verifyAiCrawler } from "@isaibot/isaibot/verify";
+
+const { crawler, verified, reason } = await verifyAiCrawler({ userAgent: req.get("user-agent"), ip: req.ip });
+if (crawler && verified === false) return res.status(403).end(); // a fake bot
+```
+
+## Block AI bots on your server
+
+The rule generators are included. From the command line, use the `aicrawlers` CLI:
+
+| Platform | Command | From code |
+|---|---|---|
+| robots.txt | `npx aicrawlers robots` | `robotsTxt()` |
+| nginx | `npx aicrawlers nginx` | `nginxMap()` |
+| Apache / .htaccess | `npx aicrawlers apache` | `apacheRules()` |
+| Caddy | `npx aicrawlers caddy` | `caddyRules()` |
+| Cloudflare WAF | `npx aicrawlers cloudflare` | `cloudflareExpressions()` |
+| Next.js | `npx aicrawlers next` | `nextProxy()` |
+
+Each one blocks AI training by default. Pass `{ block: "all" }` or `--block all` for every AI crawler, and `allow` to leave some out.
+
 ## Same as aicrawlers
 
-isaibot is [aicrawlers](https://github.com/ckgiri/aicrawlers) under a second name: the same crawler list and the same API, bundled in so there are no dependencies. Everything in the aicrawlers docs works here:
-
-| Export | Returns |
-|---|---|
-| `isAiBot(userAgent, options?)` | `true` for a known AI crawler. `isAiCrawler` is the same function. |
-| `getAiCrawler(userAgent, options?)` | The crawler (`name`, `operator`, `purpose`, `ipRanges` or `rdns`), or `undefined`. |
-| `aiCrawlers` | Every known crawler. |
-| `aiCrawlerPattern` | A `RegExp` for web server, CDN and WAF rules. |
-| `robotsTxt(options?)` | robots.txt rules, e.g. `robotsTxt({ block: ["training"] })`. |
-| `nginxMap(options?)` | An nginx `map` that sets `$ai_crawler`. |
-
-For the command line, use `npx aicrawlers robots --block training`.
+isaibot is [aicrawlers](https://github.com/ckgiri/aicrawlers) under a second name: the same crawler list and the same API, bundled in so there are no dependencies. The [aicrawlers README](https://github.com/ckgiri/aicrawlers#readme) has every function, option and platform guide.
 
 **Which one should I install?** Either. They contain the same code. Use whichever name reads better in your project.
+
+## Supported AI crawlers
+
+<!-- crawlers:start -->
+**87 AI crawlers**, list updated 2026-12-01.
+
+| User-Agent | Operator | Purpose | Notes |
+|---|---|---|---|
+| YiBot | 01.AI | AI training |  |
+| QwenBot | Alibaba | AI training |  |
+| TongyiBot | Alibaba | User fetch |  |
+| AI2Bot | Allen Institute for AI | AI training |  |
+| Ai2Bot-Dolma | Allen Institute for AI | AI training |  |
+| Amazonbot | Amazon | AI search | verifiable (reverse DNS) |
+| Amzn-SearchBot | Amazon | AI search |  |
+| Amzn-User | Amazon | User fetch |  |
+| bedrockbot | Amazon | Other AI |  |
+| NovaAct | Amazon | User fetch |  |
+| anthropic-ai | Anthropic | AI training |  |
+| Claude-Agent | Anthropic | User fetch |  |
+| Claude-Code | Anthropic | User fetch |  |
+| Claude-SearchBot | Anthropic | AI search |  |
+| Claude-User | Anthropic | User fetch |  |
+| Claude-Web | Anthropic | Other AI |  |
+| ClaudeBot | Anthropic | AI training |  |
+| Applebot | Apple | AI search | verifiable (reverse DNS) |
+| Applebot-Extended | Apple | AI training | robots.txt only |
+| ERNIEBot | Baidu | AI training |  |
+| YiyanBot | Baidu | User fetch |  |
+| Bravebot | Brave | AI search |  |
+| Brightbot | Bright Data | Other AI |  |
+| Bytespider | ByteDance | AI training |  |
+| DoubaoBot | ByteDance | Other AI |  |
+| TikTokSpider | ByteDance | AI training |  |
+| Cloudflare-AutoRAG | Cloudflare | AI search |  |
+| cohere-ai | Cohere | Other AI |  |
+| cohere-training-data-crawler | Cohere | AI training |  |
+| CCBot | Common Crawl | AI training |  |
+| Crawl4AI | Crawl4AI (open source) | Other AI |  |
+| DeepSeekBot | DeepSeek | AI training |  |
+| Diffbot | Diffbot | AI training |  |
+| DuckAssistBot | DuckDuckGo | AI search |  |
+| ExaBot | Exa | AI search |  |
+| FirecrawlAgent | Firecrawl | Other AI |  |
+| Gemini-Deep-Research | Google | User fetch |  |
+| Google-Agent | Google | User fetch |  |
+| Google-CloudVertexBot | Google | Other AI | verifiable (reverse DNS) |
+| Google-Extended | Google | AI training | robots.txt only |
+| Google-NotebookLM | Google | User fetch |  |
+| GoogleAgent-Mariner | Google | User fetch |  |
+| GoogleOther | Google | Other AI | verifiable (reverse DNS) |
+| GoogleOther-Image | Google | Other AI | verifiable (reverse DNS) |
+| GoogleOther-Video | Google | Other AI | verifiable (reverse DNS) |
+| ImagesiftBot | Hive | AI training |  |
+| PanguBot | Huawei | AI training |  |
+| PetalBot | Huawei | AI search |  |
+| iaskspider | iAsk.ai | AI search |  |
+| img2dataset | img2dataset | AI training |  |
+| kagi-fetcher | Kagi | User fetch |  |
+| Kangaroo Bot | Kangaroo LLM | AI training |  |
+| LAIONDownloader | LAION | AI training |  |
+| LinerBot | Liner | Other AI |  |
+| Manus-User | Manus | User fetch |  |
+| FacebookBot | Meta | AI training |  |
+| Meta-ExternalAgent | Meta | AI training |  |
+| Meta-ExternalFetcher | Meta | User fetch |  |
+| meta-webindexer | Meta | AI search |  |
+| AzureAI-SearchBot | Microsoft | AI search |  |
+| MistralAI-Index | Mistral | AI search |  |
+| MistralAI-Training | Mistral | AI training |  |
+| MistralAI-User | Mistral | User fetch |  |
+| Kimi-SearchBot | Moonshot AI | AI search |  |
+| Kimi-User | Moonshot AI | User fetch |  |
+| KimiBot | Moonshot AI | AI training |  |
+| MoonshotBot | Moonshot AI | AI training |  |
+| ICC-Crawler | NICT (Japan) | AI training |  |
+| ChatGPT Agent | OpenAI | User fetch |  |
+| ChatGPT-User | OpenAI | User fetch | verifiable (IP ranges) |
+| GPTBot | OpenAI | AI training | verifiable (IP ranges) |
+| OAI-AdsBot | OpenAI | Other AI |  |
+| OAI-SearchBot | OpenAI | AI search | verifiable (IP ranges) |
+| Perplexity-User | Perplexity | User fetch | verifiable (IP ranges) |
+| PerplexityBot | Perplexity | AI search | verifiable (IP ranges) |
+| PhindBot | Phind | AI search |  |
+| Cotoyogi | ROIS (Japan) | AI training |  |
+| SemrushBot-OCOB | Semrush | Other AI |  |
+| TavilyBot | Tavily | AI search |  |
+| Hunyuan | Tencent | AI training |  |
+| Timpibot | Timpi | AI training |  |
+| omgili | Webz.io | AI training |  |
+| Webzio-Extended | Webz.io | AI training | robots.txt only |
+| GrokBot | xAI | Other AI |  |
+| xAI-Grok | xAI | AI training |  |
+| YandexAdditional | Yandex | Other AI |  |
+| YouBot | You.com | AI search |  |
+<!-- crawlers:end -->
+
+The list is checked every week against the operators' documentation and the community [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list.
 
 ## Sponsors
 

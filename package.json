@@ -1,19 +1,31 @@
 {
   "name": "@isaibot/isaibot",
-  "version": "1.0.0",
-  "description": "Is it an AI bot? isAiBot(userAgent) for GPTBot, ClaudeBot, PerplexityBot and 36 more, with what each one is for, and robots.txt and nginx rules to block them. Zero dependencies.",
+  "version": "1.1.0",
+  "description": "Is it an AI bot? isAiBot(userAgent) for GPTBot, ClaudeBot, PerplexityBot, Google-Extended and 83 more, fake-bot verification, and blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js. Zero dependencies.",
   "keywords": [
     "isaibot",
     "is-ai-bot",
     "ai-bots",
     "ai-crawlers",
+    "block-ai-bots",
     "isbot",
     "bot-detection",
     "user-agent",
+    "robots.txt",
     "gptbot",
     "claudebot",
     "perplexitybot",
-    "robots.txt",
+    "oai-searchbot",
+    "google-extended",
+    "bytespider",
+    "ccbot",
+    "meta-externalagent",
+    "deepseekbot",
+    "grokbot",
+    "nginx",
+    "htaccess",
+    "cloudflare",
+    "nextjs",
     "middleware",
     "llm"
   ],
@@ -47,6 +59,16 @@
         "default": "./dist/index.cjs"
       }
     },
+    "./verify": {
+      "import": {
+        "types": "./dist/verify.d.ts",
+        "default": "./dist/verify.js"
+      },
+      "require": {
+        "types": "./dist/verify.d.cts",
+        "default": "./dist/verify.cjs"
+      }
+    },
     "./package.json": "./package.json"
   },
   "files": [
@@ -60,11 +82,12 @@
     "build": "tsup",
     "test": "tsup --silent && vitest run",
     "typecheck": "tsup --silent && tsc -p .",
-    "prepublishOnly": "npm run typecheck && npm test"
+    "prepublishOnly": "npm run typecheck && npm test",
+    "readme": "node scripts/readme.mjs"
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
-    "aicrawlers": "^1.0.0",
+    "aicrawlers": "^1.1.0",
     "tsup": "^8.3.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
