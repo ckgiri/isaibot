@@ -1,5 +1,13 @@
 # isaibot
 
+<p>
+  <a href="https://www.npmjs.com/package/@isaibot/isaibot"><img src="https://img.shields.io/npm/v/@isaibot/isaibot" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@isaibot/isaibot"><img src="https://img.shields.io/npm/dm/@isaibot/isaibot" alt="npm downloads per month"></a>
+  <a href="https://bundlephobia.com/package/@isaibot/isaibot"><img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="zero dependencies"></a>
+  <a href="https://github.com/ckgiri/aicrawlers/actions/workflows/check-sources.yml"><img src="https://img.shields.io/badge/list%20updated-2026--12--01-blue" alt="crawler list updated 2026-12-01"></a>
+  <a href="https://github.com/ckgiri/isaibot/blob/main/LICENSE"><img src="https://img.shields.io/npm/l/@isaibot/isaibot" alt="MIT license"></a>
+</p>
+
 **Is it an AI bot?** One call tells you whether a request comes from GPTBot, ClaudeBot, PerplexityBot, Google-Extended, Bytespider, CCBot, DeepSeekBot, GrokBot or 79 other AI crawlers and agents, and what each one is for. It can also catch fake bots, and it generates blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js.
 
 Zero dependencies. Works in Node, Bun, Deno, edge runtimes and browsers.
