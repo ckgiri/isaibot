@@ -1,0 +1,72 @@
+{
+  "name": "@isaibot/isaibot",
+  "version": "1.0.0",
+  "description": "Is it an AI bot? isAiBot(userAgent) for GPTBot, ClaudeBot, PerplexityBot and 36 more, with what each one is for, and robots.txt and nginx rules to block them. Zero dependencies.",
+  "keywords": [
+    "isaibot",
+    "is-ai-bot",
+    "ai-bots",
+    "ai-crawlers",
+    "isbot",
+    "bot-detection",
+    "user-agent",
+    "gptbot",
+    "claudebot",
+    "perplexitybot",
+    "robots.txt",
+    "middleware",
+    "llm"
+  ],
+  "license": "MIT",
+  "author": "CK Giri <ckgdev@gmail.com>",
+  "homepage": "https://github.com/ckgiri/isaibot#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ckgiri/isaibot.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ckgiri/isaibot/issues"
+  },
+  "funding": "https://github.com/sponsors/ckgiri",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "tsup --silent && vitest run",
+    "typecheck": "tsup --silent && tsc -p .",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "aicrawlers": "^1.0.0",
+    "tsup": "^8.3.0",
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0"
+  }
+}
