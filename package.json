@@ -1,7 +1,7 @@
 {
   "name": "@isaibot/isaibot",
-  "version": "1.1.0",
-  "description": "Is it an AI bot? isAiBot(userAgent) for GPTBot, ClaudeBot, PerplexityBot, Google-Extended and 83 more, fake-bot verification, and blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js. Zero dependencies.",
+  "version": "1.2.0",
+  "description": "Is it an AI bot? isAiBot(userAgent) for GPTBot, ClaudeBot, PerplexityBot, Google-Extended and 98 more, fake-bot verification, and blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js. Zero dependencies.",
   "keywords": [
     "isaibot",
     "is-ai-bot",
@@ -87,7 +87,7 @@
   },
   "devDependencies": {
     "@types/node": "^20.14.0",
-    "aicrawlers": "^1.1.0",
+    "aicrawlers": "^1.2.0",
     "tsup": "^8.3.0",
     "typescript": "^5.6.0",
     "vitest": "^2.1.0"
