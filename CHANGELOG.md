@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+
+- README: clearer description of how the list is checked each week. No code changes.
+
 ## 1.2.0
 
 - Now aicrawlers 1.2.0: 102 AI crawlers from the [Known AI Bots](https://github.com/ckgiri/known-ai-bots) list, with each operator's documentation, what it says about robots.txt, and notes. See the [aicrawlers changelog](https://github.com/ckgiri/aicrawlers/blob/main/CHANGELOG.md).

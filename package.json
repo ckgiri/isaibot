@@ -1,6 +1,6 @@
 {
   "name": "@isaibot/isaibot",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Is it an AI bot? isAiBot(userAgent) for GPTBot, ClaudeBot, PerplexityBot, Google-Extended and 98 more, fake-bot verification, and blocking rules for robots.txt, nginx, Apache, Caddy, Cloudflare and Next.js. Zero dependencies.",
   "keywords": [
     "isaibot",
