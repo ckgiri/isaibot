@@ -181,7 +181,7 @@ isaibot is [aicrawlers](https://github.com/ckgiri/aicrawlers) under a second nam
 | YouBot | You.com | AI search | verifiable (reverse DNS) |
 <!-- crawlers:end -->
 
-The list is checked every week against the operators' documentation and the community [ai.robots.txt](https://github.com/ai-robots-txt/ai.robots.txt) list.
+The list is checked every week against the operators' documentation, their official IP-range files and community bot lists.
 
 ## Sponsors
 
